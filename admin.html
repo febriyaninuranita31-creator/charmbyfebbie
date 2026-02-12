@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Kawaii Keychain</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+      body { 
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(135deg, #FFB6D9 0%, #FFC0D9 25%, #FFD0E8 50%, #FFB6D9 75%, #FFC0D9 100%);
+        background-size: 400% 400%;
+        animation: gradientBg 15s ease infinite;
+        min-height: 100vh;
+      }
+
+      @keyframes gradientBg {
+        0%, 100% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+      }
+
+      .admin-order-card {
+        background: linear-gradient(135deg, rgba(196, 181, 253, 0.95) 0%, rgba(250, 139, 235, 0.95) 100%);
+        border: 2px solid #fc84ba;
+        box-shadow: 0 8px 16px rgba(147, 51, 234, 0.15);
+      }
+
+      .admin-order-card ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .admin-order-card li {
+        margin-bottom: 8px;
+        padding-left: 24px;
+        position: relative;
+        color: #1f2937;
+        font-weight: 500;
+      }
+
+      .admin-order-card li:before {
+        content: "▪️";
+        position: absolute;
+        left: 0;
+        color: #7c3aed;
+      }
+
+      .admin-order-card li strong {
+        color: #5b21b6;
+        font-weight: 700;
+      }
+
+      #orders-empty {
+        background: rgba(196, 181, 253, 0.5);
+        padding: 24px;
+        border-radius: 16px;
+        text-align: center;
+        color: #6d28d9;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body class="min-h-screen bg-gradient-to-b from-pink-50 to-purple-50 p-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="bg-white/90 backdrop-blur-sm rounded-3xl p-8 shadow-2xl border border-pink-100">
+        <h1 class="font-cute font-bold text-3xl text-purple-600 mb-4">Panel Admin</h1>
+        <div id="login-area">
+          <p class="text-sm text-gray-600 mb-4">Masuk untuk melihat daftar checkout</p>
+          <form id="admin-login" class="space-y-4">
+            <div>
+              <label class="block text-sm font-cute font-bold text-purple-600 mb-2">Username</label>
+              <input id="admin-username" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400" autocomplete="username" required />
+            </div>
+            <div>
+              <label class="block text-sm font-cute font-bold text-purple-600 mb-2">Password</label>
+              <input id="admin-password" type="password" class="w-full px-4 py-3 rounded-xl border-2 border-pink-200 focus:border-pink-400" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn-cute w-full text-white font-cute font-bold py-3 rounded-full">Masuk</button>
+          </form>
+          <p id="login-error" class="text-sm text-red-500 mt-3 hidden">Username atau password salah.</p>
+        </div>
+
+        <div id="admin-panel" class="hidden">
+          <div class="flex items-center justify-between mb-6">
+            <h2 class="font-cute font-bold text-2xl text-pink-500">Daftar Checkout</h2>
+            <div class="flex items-center gap-3">
+              <a href="index.html" class="text-sm text-purple-600 font-medium">Kembali ke Toko</a>
+              <button id="logout-btn" class="px-3 py-2 rounded-lg bg-pink-100 text-pink-600 font-bold">Logout</button>
+            </div>
+          </div>
+          <div id="orders-list" class="space-y-4 text-sm text-gray-700 font-body"></div>
+          <div id="orders-empty" class="text-gray-400">Belum ada data checkout.</div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const CORRECT_USERNAME = 'Febri';
+      const CORRECT_PASSWORD = 'Admin1234';
+
+      const loginForm = document.getElementById('admin-login');
+      const loginError = document.getElementById('login-error');
+      const loginArea = document.getElementById('login-area');
+      const adminPanel = document.getElementById('admin-panel');
+      const ordersListEl = document.getElementById('orders-list');
+      const ordersEmpty = document.getElementById('orders-empty');
+      const logoutBtn = document.getElementById('logout-btn');
+
+      function renderOrders() {
+        try {
+          const orders = JSON.parse(localStorage.getItem('kawaii_orders') || '[]');
+          if (!orders || orders.length === 0) {
+            ordersListEl.innerHTML = '';
+            ordersEmpty.style.display = 'block';
+            return;
+          }
+
+          ordersEmpty.style.display = 'none';
+          ordersListEl.innerHTML = orders.map(o => {
+            let products = [];
+            try { products = JSON.parse(o.products); } catch(e) { products = []; }
+            const summary = products.map(p => `${p.name} (${p.variant}) x${p.quantity}`).join(', ');
+            const time = new Date(o.orderDate).toLocaleString('id-ID');
+            const discountStatus = o.discountStatus || 'Tidak Menggunakan Diskon';
+            const discountAmount = o.discountAmount || 0;
+            const subtotal = o.subtotal || o.totalAmount;
+            return `
+              <div class="admin-order-card rounded-2xl p-6">
+                <ul>
+                  <li><strong>Nama:</strong> ${o.name}</li>
+                  <li><strong>Nomor HP:</strong> ${o.phone}</li>
+                  <li><strong>Email:</strong> ${o.email || '-'}</li>
+                  <li><strong>Alamat:</strong> ${o.address}</li>
+                  <li><strong>Metode Pembayaran:</strong> ${o.payment}</li>
+                  <li><strong>Ringkasan Pesanan:</strong> ${summary}</li>
+                  <li><strong>Subtotal:</strong> ${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(subtotal)}</li>
+                  <li><strong>Status Diskon:</strong> ${discountStatus}</li>
+                  ${discountAmount > 0 ? `<li><strong>Diskon (20%):</strong> -${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(discountAmount)}</li>` : ''}
+                  <li><strong>Total:</strong> ${new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR' }).format(o.totalAmount)}</li>
+                  <li><strong>Waktu:</strong> ${time}</li>
+                </ul>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error(err);
+          ordersListEl.innerHTML = '';
+          ordersEmpty.style.display = 'block';
+        }
+      }
+
+      loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const u = document.getElementById('admin-username').value;
+        const p = document.getElementById('admin-password').value;
+        if (u === CORRECT_USERNAME && p === CORRECT_PASSWORD) {
+          loginError.classList.add('hidden');
+          loginArea.classList.add('hidden');
+          adminPanel.classList.remove('hidden');
+          renderOrders();
+        } else {
+          loginError.classList.remove('hidden');
+        }
+      });
+
+      logoutBtn.addEventListener('click', () => {
+        adminPanel.classList.add('hidden');
+        loginArea.classList.remove('hidden');
+        document.getElementById('admin-username').value = '';
+        document.getElementById('admin-password').value = '';
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,294 @@
+body {
+  box-sizing: border-box;
+}
+
+* {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFB6C1' d='M12 2l2.4 7.4h7.6l-6 4.6 2.3 7-6.3-4.6-6.3 4.6 2.3-7-6-4.6h7.6z'/%3E%3C/svg%3E") 12 12, auto;
+}
+
+.font-cute {
+  font-family: 'Fredoka', sans-serif;
+}
+
+.font-body {
+  font-family: 'Poppins', sans-serif;
+}
+
+.pastel-gradient {
+  background: linear-gradient(135deg, #FFE4F0 0%, #E8D5F2 20%, #D4F0E7 40%, #FFF8E7 60%, #FFE4EC 80%, #E8D5F2 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 20s ease infinite;
+}
+
+@keyframes gradientShift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.pattern-dots {
+  background-image: radial-gradient(circle, rgba(248, 187, 217, 0.3) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.pattern-flowers {
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(248, 187, 217, 0.15) 2px, transparent 2px),
+    radial-gradient(circle at 80% 70%, rgba(221, 160, 221, 0.15) 2px, transparent 2px),
+    radial-gradient(circle at 40% 80%, rgba(152, 216, 200, 0.15) 2px, transparent 2px);
+  background-size: 50px 50px, 60px 60px, 55px 55px;
+}
+
+.float-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+.bounce-in {
+  animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.08); }
+  70% { transform: scale(0.95); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.product-card {
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.product-card:hover {
+  transform: translateY(-12px) rotate(2deg);
+  box-shadow: 0 25px 50px rgba(248, 187, 217, 0.5);
+}
+
+.ribbon {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.ribbon span {
+  position: absolute;
+  display: block;
+  width: 120px;
+  padding: 6px 0;
+  background: linear-gradient(135deg, #FF9BC1 0%, #FFB6C1 100%);
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  text-align: center;
+  transform: rotate(45deg);
+  top: 18px;
+  right: -30px;
+  box-shadow: 0 4px 10px rgba(255, 155, 193, 0.4);
+}
+
+.modal-fade-out {
+  animation: fadeOut 0.5s cubic-bezier(0.4, 0, 0.6, 1) forwards;
+}
+
+@keyframes fadeOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.5);
+  border-radius: 50px;
+  animation: cloudFloat 25s linear infinite;
+}
+
+@keyframes cloudFloat {
+  0% { transform: translateX(-150px); }
+  100% { transform: translateX(calc(100vw + 150px)); }
+}
+
+.sparkle {
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  50% { opacity: 0.6; transform: scale(0.85) rotate(180deg); }
+}
+
+.promo-popup {
+  animation: slideUp 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55), pulse 2.5s ease-in-out infinite 0.6s;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 182, 193, 0.7); }
+  50% { box-shadow: 0 0 25px 12px rgba(255, 182, 193, 0); }
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.scroll-reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cart-badge {
+  animation: cartPop 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes cartPop {
+  0% { transform: scale(0); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+.btn-cute {
+  background: linear-gradient(135deg, #FFB6C1 0%, #DDA0DD 100%);
+  transition: all 0.3s ease;
+}
+
+.btn-cute:hover {
+  background: linear-gradient(135deg, #FF9BC1 0%, #DA70D6 100%);
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 15px 35px rgba(255, 182, 193, 0.5);
+}
+
+.social-icon {
+  transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+  transform: translateY(-8px) rotate(10deg) scale(1.1);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-packed {
+  background: linear-gradient(135deg, #FFE4F0 0%, #FFB6C1 100%);
+  color: #D91E63;
+}
+
+.status-shipping {
+  background: linear-gradient(135deg, #E8F5E9 0%, #98D8C8 100%);
+  color: #2E7D32;
+}
+
+.status-delivered {
+  background: linear-gradient(135deg, #E8EAF6 0%, #B39DDB 100%);
+  color: #5E35B1;
+}
+
+.avatar-circle {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FFB6C1, #DDA0DD);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 4px 15px rgba(255, 182, 193, 0.4);
+}
+
+.order-card {
+  transition: all 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(248, 187, 217, 0.3);
+}
+
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(8px);
+}
+
+.slide-in-right {
+  animation: slideInRight 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.tab-button {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.tab-button.active {
+  color: #FF69B4;
+}
+
+.tab-button.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #FFB6C1, #DDA0DD);
+  border-radius: 3px;
+}
+
+.loading-spinner {
+  border: 3px solid rgba(255, 182, 193, 0.3);
+  border-top-color: #FFB6C1;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.toast {
+  position: fixed;
+  bottom: 100px;
+  right: 20px;
+  background: white;
+  padding: 16px 24px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: toastIn 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  z-index: 9999;
+}
+
+@keyframes toastIn {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
